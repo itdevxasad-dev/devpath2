@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import Logo from "../../assets/icons/ChatGPT Image 3 нояб. 2025 г., 15_17_21.pngnpm "
+import Logo from "../../assets/icons/ChatGPT Image 3 нояб. 2025 г., 15_17_21.png"
 const validCodes = ["99", "98", "91", "90", "93", "94", "95", "97", "33"];
 
 function formatPhoneDisplay(digits) {

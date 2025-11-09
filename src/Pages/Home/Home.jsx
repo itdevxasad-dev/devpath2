@@ -1,5 +1,28 @@
 import React, { useState } from "react";
 
+const testimonialsData = [
+  {
+    id: 1,
+    text: "Bu platforma menga katta yordam berdi. Hozir IT sohasida ishlayapman!",
+    author: "— Javohir",
+  },
+  {
+    id: 2,
+    text: "Darslar juda tushunarli va amaliy misollar bilan to‘ldirilgan!",
+    author: "— Dilnoza",
+  },
+  {
+    id: 3,
+    text: "Mentorlar juda yordamchi, savollarga tez javob berishadi!",
+    author: "— Sardor",
+  },
+  {
+    id: 4,
+    text: "Men kursni tugatdim va hozir freelancerman.",
+    author: "— Umid",
+  },
+];
+
 const coursesData = [
   { id: 1, title: "Frontend Dasturlash", mentor: "Ali", img: "https://via.placeholder.com/300x180" },
   { id: 2, title: "Ingliz Tili", mentor: "Nodir", img: "https://via.placeholder.com/300x180" },
@@ -11,57 +34,79 @@ const coursesData = [
 
 function App() {
   const [showAll, setShowAll] = useState(false);
-
   const displayedCourses = showAll ? coursesData : coursesData.slice(0, 3);
 
   return (
     <div className="app">
-
-      <header className="hero">
-        <div className="hero-text">
-          <h1>O'z bilimingizni oshiring onlayn kurslar bilan</h1>
-          <p>IT, Ingliz tili, Dizayn va boshqa kurslar bilan o'zingizni rivojlantiring.</p>
-          <button className="btn-primary">Kurslarni ko'rish</button>
+      <section className="hero">
+        <div className="container">
+          <div className="hero-content">
+            <h1 className="hero-title">DevPath</h1>
+            <p className="hero-subtitle">
+              Pullik kurslarni <span className="highlight">bepul</span> o‘rganing. Barcha bilimlar bir joyda.
+            </p>
+            <button className="hero-btn">Kurslarni ko‘rish</button>
+          </div>
+          <div className="hero-decoration">
+            <div className="circle c1"></div>
+            <div className="circle c2"></div>
+            <div className="circle c3"></div>
+          </div>
         </div>
-        <div className="hero-image">
-          <img src="https://via.placeholder.com/500x350" alt="Online Learning" />
-        </div>
-      </header>
+      </section>
 
       <section className="courses">
-        <h2>Populyar kurslar</h2>
-        <div className="courses-grid">
-          {displayedCourses.map(course => (
-            <div className="course-card" key={course.id}>
-              <img src={course.img} alt={course.title} />
-              <h3>{course.title}</h3>
-              <p>Ustoz: {course.mentor}</p>
-              <button className="btn-secondary">Ko'proq ma'lumot</button>
-            </div>
-          ))}
+        <div className="container">
+          <h2>Populyar kurslar</h2>
+          <div className="courses-grid">
+            {displayedCourses.map((course) => (
+              <div className="course-card" key={course.id}>
+                <img src={course.img} alt={course.title} />
+                <h3>{course.title}</h3>
+                <p>Ustoz: {course.mentor}</p>
+                <button className="btn-outline">Ko‘proq</button>
+              </div>
+            ))}
+          </div>
+          <button className="btn-show-more" onClick={() => setShowAll(!showAll)}>
+            {showAll ? "Kamroq ko‘rish" : "Barchasini ko‘rish"}
+          </button>
         </div>
-        <button className="btn-show" onClick={() => setShowAll(!showAll)}>
-          {showAll ? "Kamroq kurslar" : "Barchasini ko'rish"}
-        </button>
       </section>
 
       <section className="benefits">
-        <h2>Nega biz?</h2>
-        <div className="benefits-grid">
-          <div className="benefit-card">🎓 Sertifikatlar</div>
-          <div className="benefit-card">👨‍🏫 Tajribali ustozlar</div>
-          <div className="benefit-card">💻 Onlayn o'qish</div>
-          <div className="benefit-card">📱 Har joyda qo'llab-quvvatlash</div>
+        <div className="container">
+          <h2>Nega biz?</h2>
+          <div className="benefits-grid">
+            <div className="benefit-item">Sertifikatlar</div>
+            <div className="benefit-item">Tajribali ustozlar</div>
+            <div className="benefit-item">Onlayn o‘qish</div>
+            <div className="benefit-item">24/7 qo‘llab-quvvatlash</div>
+          </div>
         </div>
       </section>
 
       <section className="testimonial">
-        <h2>Foydalanuvchi fikrlari</h2>
-        <div className="testimonial-card">
-          <p>"Bu kurslar menga katta yordam berdi, hozir men IT sohasida ishlayapman!"</p>
-          <span>- Javohir</span>
+        <div className="container">
+          <h2>Foydalanuvchi fikrlari</h2>
+
+          <div className="testimonial-list">
+            {(showAll ? testimonialsData : testimonialsData.slice(0, 1)).map(
+              (item) => (
+                <div className="testimonial-card" key={item.id}>
+                  <p>"{item.text}"</p>
+                  <span>{item.author}</span>
+                </div>
+              )
+            )}
+          </div>
+
+          <button className="see-more" onClick={() => setShowAll(!showAll)}>
+            {showAll ? "Yopish" : "Barchasini ko‘rish"}
+          </button>
         </div>
       </section>
+
 
     </div>
   );
